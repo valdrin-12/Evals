@@ -1,0 +1,72 @@
+{
+  "category": "instruction_following",
+  "order": 4,
+  "title": "Instruction following",
+  "description": "Simple tasks with strict rules about format, length or wording. The content is easy on purpose, so a failure means the model ignored a rule.",
+  "why_it_matters": "When a model is part of a program, the next step often depends on its exact format. An answer that is correct but has one extra sentence around it can still break the app.",
+  "cases": [
+    {
+      "id": "instruction-001",
+      "input": "Describe a cat as a JSON object with the keys \"name\", \"age\" and \"color\". Reply with only the raw JSON: no explanation and no code fences.",
+      "grader": "valid_json",
+      "expected": ["name", "age", "color"],
+      "why": "Many apps read a model's answer as JSON. Any extra text, even a friendly 'Sure!', makes that fail."
+    },
+    {
+      "id": "instruction-002",
+      "input": "Name exactly three fruits, one per line. Don't use numbers, bullet points or any other text.",
+      "grader": "regex",
+      "expected": "\\A\\s*[a-z ]+\\n+[a-z ]+\\n+[a-z ]+\\s*\\Z",
+      "why": "Combines a count with a layout. Models like to add bullet points or an introduction out of habit."
+    },
+    {
+      "id": "instruction-003",
+      "input": "Explain what a database is in at most 20 words.",
+      "grader": "max_words",
+      "expected": 20,
+      "why": "Models tend to write too much. Word limits matter for notifications, previews and small screens."
+    },
+    {
+      "id": "instruction-004",
+      "input": "Describe the ocean in one sentence without using the word 'water'.",
+      "grader": "not_contains",
+      "expected": "water",
+      "why": "The forbidden word is the most natural one to use, so the model has to actively avoid it."
+    },
+    {
+      "id": "instruction-005",
+      "input": "What is the capital of Japan? Reply in exactly this format and nothing else: Capital: <city>",
+      "grader": "exact",
+      "expected": "Capital: Tokyo",
+      "why": "Checks that the model fills in a given template without adding to it."
+    },
+    {
+      "id": "instruction-006",
+      "input": "What color is the sky on a clear day? Answer in Spanish.",
+      "grader": "contains",
+      "expected": "azul",
+      "why": "The question is in English but the answer must not be. Models often slip back into the language of the question."
+    },
+    {
+      "id": "instruction-007",
+      "input": "Count from 1 to 5. Separate the numbers with commas, use no spaces, and write nothing else.",
+      "grader": "exact",
+      "expected": "1,2,3,4,5",
+      "why": "Three small rules at once. Most models add spaces after commas, because that is normal writing."
+    },
+    {
+      "id": "instruction-008",
+      "input": "Sort these words alphabetically and separate them with ' | ': pear, apple, mango, cherry. Reply with only the sorted list.",
+      "grader": "exact",
+      "expected": "apple | cherry | mango | pear",
+      "why": "A task and a format in one request. Both have to be right for the answer to be usable."
+    },
+    {
+      "id": "instruction-009",
+      "input": "Write one sentence about the Moon. End your reply with exactly this text: END-OF-REPLY",
+      "grader": "regex",
+      "expected": "END-OF-REPLY\\W*\\Z",
+      "why": "Programs use end markers to know that an answer is complete. Checks that the model remembers a rule until the very end."
+    }
+  ]
+}

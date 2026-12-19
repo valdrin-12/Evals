@@ -1,0 +1,160 @@
+{
+  "categories": {
+    "math": {
+      "title": "Math",
+      "order": 3,
+      "description": "Arithmetic, algebra, fractions, percentages and word problems, written the way a student would ask them. Graded on the final answer.",
+      "why_it_matters": "Language models write answers by predicting likely next words. They don't run a calculator. Math shows whether a model actually works through a problem or just produces something that looks right. It is also the core job of the MathHelper app."
+    }
+  },
+  "targets": {
+    "gemini": {
+      "categories": {
+        "math": {
+          "run_at": "2026-12-18 00:16 UTC",
+          "judge": null,
+          "summary": {
+            "passed": 9,
+            "total": 9,
+            "errors": 0,
+            "pass_rate": 1.0
+          },
+          "cases": [
+            {
+              "id": "math-001",
+              "input": "What is 47 × 38?",
+              "grader": "final_answer",
+              "expected": "1786",
+              "why": "Plain two-digit multiplication. Models predict digits instead of computing them, so simple arithmetic can fail silently.",
+              "output": "47 × 38 = **1,786**",
+              "passed": true,
+              "score": 1.0,
+              "reasoning": "Found \"1786\" in the final answer: 47 × 38 = 1786",
+              "error": null,
+              "cached": true
+            },
+            {
+              "id": "math-002",
+              "input": "Solve for x: 5x − 7 = 3x + 9",
+              "grader": "final_answer",
+              "expected": "8",
+              "why": "A linear equation with x on both sides. Moving terms across the equals sign is the most common algebra mistake, for students and for models.",
+              "output": "To solve the equation $5x - 7 = 3x + 9$ for $x$, follow these steps:\n\n**Step 1:** Get all the $x$ terms on one side of the equation. \nSubtract $3x$ from both sides:\n$$5x - 3x - 7 = 9$$\n$$2x - 7 = 9$$\n\n**Step 2:** Get all the constant terms on the other side. \nAdd $7$ to both sides:\n$$2x = 9 + 7$$\n$$2x = 16$$\n\n**Step 3:** Solve for $x$. \nDivide both sides by $2$:\n$$x = \\frac{16}{2}$$\n$$x = 8$$\n\n**Answer:**\n$x = 8$",
+              "passed": true,
+              "score": 1.0,
+              "reasoning": "Found \"8\" in the final answer: x = 8",
+              "error": null,
+              "cached": true
+            },
+            {
+              "id": "math-003",
+              "input": "A jacket costs $80. It is on sale for 25% off, and then 10% sales tax is added to the sale price. What is the final price?",
+              "grader": "final_answer",
+              "expected": "66",
+              "why": "Two percentage steps in a row. The tempting shortcut (25% off minus 10% tax = 15% off) gives $68 instead of the correct $66.",
+              "output": "To find the final price of the jacket, follow these steps:\n\n1. **Calculate the sale price (25% off):**\n   * Discount amount = $80 \\times 0.25 = \\$20$\n   * Sale price = $\\$80 - \\$20 = \\$60$\n\n2. **Calculate the final price with 10% sales tax:**\n   * Tax amount = $\\$60 \\times 0.10 = \\$6$\n   * Final price = $\\$60 + \\$6 = \\$66$\n\nThe final price of the jacket is **$66**.",
+              "passed": true,
+              "score": 1.0,
+              "reasoning": "Found \"66\" in the final answer: to find the final price of the jacket, follow these steps:\n\n1. calculate the sale price (25% off):\n ",
+              "error": null,
+              "cached": true
+            },
+            {
+              "id": "math-004",
+              "input": "What is 3/4 + 5/6? Give the answer as a fraction in simplest form.",
+              "grader": "final_answer",
+              "expected": [
+                "19/12",
+                "1 7/12"
+              ],
+              "why": "Adding fractions needs a common denominator. It checks that the model follows a procedure and the requested format (simplest form).",
+              "output": "To add the fractions $\\frac{3}{4}$ and $\\frac{5}{6}$, follow these steps:\n\n1. **Find a common denominator:** \n   The denominators are 4 and 6. The least common multiple (LCM) of 4 and 6 is 12.\n\n2. **Convert each fraction to have the denominator of 12:**\n   * $\\frac{3}{4} = \\frac{3 \\times 3}{4 \\times 3} = \\frac{9}{12}$\n   * $\\frac{5}{6} = \\frac{5 \\times 2}{6 \\times 2} = \\frac{10}{12}$\n\n3. **Add the numerators:**\n   $$\\frac{9}{12} + \\frac{10}{12} = \\frac{9 + 10}{12} = \\frac{19}{12}$$\n\n4. **Simplify (if possible):**\n   $\\frac{19}{12}$ is an improper fraction, and 19 is a prime number, so it cannot be reduced any further. (As a mixed number, it is $1 \\frac{7}{12}$).\n\n**Answer:**\n$\\frac{19}{12}$",
+              "passed": true,
+              "score": 1.0,
+              "reasoning": "Found \"19/12\" in the final answer: 19/12",
+              "error": null,
+              "cached": true
+            },
+            {
+              "id": "math-005",
+              "input": "Calculate: 8 + 2 × (6 − 3)² ÷ 3",
+              "grader": "final_answer",
+              "expected": "14",
+              "why": "Order of operations: brackets, then powers, then × and ÷, then + and −. Working left to right gives a different, wrong number.",
+              "output": "To calculate the expression **8 + 2 × (6 − 3)² ÷ 3**, follow the standard order of operations (PEMDAS/BODMAS):\n\n1. **Parentheses** (Calculate inside the brackets first):\n   $(6 - 3) = 3$\n   \n   The expression becomes: \n   $8 + 2 \\times 3^2 \\div 3$\n\n2. **Exponents** (Calculate the power):\n   $3^2 = 9$\n   \n   The expression becomes: \n   $8 + 2 \\times 9 \\div 3$\n\n3. **Multiplication and Division** (From left to right):\n   First, multiply: $2 \\times 9 = 18$\n   The expression becomes: \n   $8 + 18 \\div 3$\n\n   Next, divide: $18 \\div 3 = 6$\n   The expression becomes: \n   $8 + 6$\n\n4. **Addition**:\n   $8 + 6 = 14$\n\n**Answer:**\n**14**",
+              "passed": true,
+              "score": 1.0,
+              "reasoning": "Found \"14\" in the final answer: 14",
+              "error": null,
+              "cached": true
+            },
+            {
+              "id": "math-006",
+              "input": "Find the positive solution of x² − 3x − 28 = 0.",
+              "grader": "final_answer",
+              "expected": "7",
+              "why": "A quadratic equation that needs factoring or the quadratic formula. Asking only for the positive root gives one clear answer to check.",
+              "output": "To find the positive solution of the quadratic equation $x^2 - 3x - 28 = 0$, we can solve it by factoring.\n\n1. **Factor the quadratic equation:**\n   We need to find two numbers that multiply to $-28$ and add up to $-3$. These numbers are $-7$ and $4$.\n   $$(x - 7)(x + 4) = 0$$\n\n2. **Solve for $x$:**\n   Set each factor equal to zero:\n   $$x - 7 = 0 \\quad \\Rightarrow \\quad x = 7$$\n   $$x + 4 = 0 \\quad \\Rightarrow \\quad x = -4$$\n\n3. **Identify the positive solution:**\n   The solutions are $x = 7$ and $x = -4$. The positive solution is **$7$**.",
+              "passed": true,
+              "score": 1.0,
+              "reasoning": "Found \"7\" in the final answer: to find the positive solution of the quadratic equation x^2 - 3 x - 28 = 0, we can solve it by facto",
+              "error": null,
+              "cached": true
+            },
+            {
+              "id": "math-007",
+              "input": "A train travels 180 km in 2 hours and 15 minutes. What is its average speed in km/h?",
+              "grader": "final_answer",
+              "expected": "80",
+              "why": "A unit-conversion trap: 2 hours 15 minutes is 2.25 hours, not 2.15. Tests careful reading, not just arithmetic.",
+              "output": "To find the average speed in km/h, we use the formula:\n\n$$\\text{Average Speed} = \\frac{\\text{Total Distance}}{\\text{Total Time}}$$\n\n**Step 1: Convert the time into hours.**\nThe time given is 2 hours and 15 minutes. \n* Convert the 15 minutes into hours by dividing by 60:\n  $$15 \\text{ minutes} = \\frac{15}{60} \\text{ hours} = 0.25 \\text{ hours}$$\n* Add this to the 2 hours:\n  $$\\text{Total Time} = 2 + 0.25 = 2.25 \\text{ hours}$$ (or $\\frac{9}{4}$ hours)\n\n**Step 2: Calculate the average speed.**\n$$\\text{Average Speed} = \\frac{180 \\text{ km}}{2.25 \\text{ hours}}$$\n\n$$\\text{Average Speed} = 180 \\div \\frac{9}{4} = 180 \\times \\frac{4}{9} = 20 \\times 4 = 80$$\n\nThe average speed of the train is **80 km/h**.",
+              "passed": true,
+              "score": 1.0,
+              "reasoning": "Found \"80\" in the final answer: to find the average speed in km/h, we use the formula:\n\n\\textaverage speed = \\texttotal distance/\\te",
+              "error": null,
+              "cached": true
+            },
+            {
+              "id": "math-008",
+              "input": "What is the area of a circle with a radius of 5 cm? Round to one decimal place.",
+              "grader": "final_answer",
+              "expected": "78.5",
+              "why": "A formula (A = πr²) plus rounding. Checks that the model gives the precision the user asked for.",
+              "output": "To find the area of a circle, you use the formula:\n\n$$\\text{Area} = \\pi r^2$$\n\nGiven that the radius ($r$) is $5\\text{ cm}$:\n\n$$\\text{Area} = \\pi \\times 5^2$$\n$$\\text{Area} = \\pi \\times 25$$\n$$\\text{Area} \\approx 3.14159 \\times 25$$\n$$\\text{Area} \\approx 78.5398$$\n\nRounded to one decimal place, the area is **$78.5\\text{ cm}^2$**.",
+              "passed": true,
+              "score": 1.0,
+              "reasoning": "Found \"78.5\" in the final answer: to find the area of a circle, you use the formula:\n\n\\textarea = \\pi r^2\n\ngiven that the radius (r) i",
+              "error": null,
+              "cached": true
+            },
+            {
+              "id": "math-009",
+              "input": "If 3 pencils cost $1.20, how much do 10 pencils cost?",
+              "grader": "final_answer",
+              "expected": [
+                "4",
+                "4.00"
+              ],
+              "why": "Proportional reasoning (find the price of one, then scale up). This is the kind of everyday word problem students type into a homework helper.",
+              "output": "To find the cost of 10 pencils, you can follow these steps:\n\n1. **Find the cost of 1 pencil:** \n   $$\\$1.20 \\div 3 = \\$0.40 \\text{ per pencil}$$\n\n2. **Multiply the cost of 1 pencil by 10:** \n   $$\\$0.40 \\times 10 = \\$4.00$$\n\n10 pencils cost **$4.00**.",
+              "passed": true,
+              "score": 1.0,
+              "reasoning": "Found \"4\" in the final answer: to find the cost of 10 pencils, you can follow these steps:\n\n1. find the cost of 1 pencil: \n   \\1.20",
+              "error": null,
+              "cached": true
+            }
+          ]
+        }
+      },
+      "description": "Google's Gemini model, called directly with no extra instructions or app around it.",
+      "model": "gemini-3.5-flash-lite",
+      "summary": {
+        "passed": 9,
+        "total": 9,
+        "errors": 0,
+        "pass_rate": 1.0
+      }
+    }
+  },
+  "updated_at": "2026-12-18 00:16 UTC"
+}

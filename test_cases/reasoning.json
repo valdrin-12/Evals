@@ -1,0 +1,72 @@
+{
+  "category": "reasoning",
+  "order": 2,
+  "title": "Reasoning",
+  "description": "Short logic puzzles and multi-step problems. Several are changed versions of famous puzzles, so remembering the well-known answer doesn't help.",
+  "why_it_matters": "Real questions often need several steps that depend on each other. These puzzles have a tempting wrong answer, which shows whether the model works through the problem or jumps to what looks familiar.",
+  "cases": [
+    {
+      "id": "reasoning-001",
+      "input": "Anna is taller than Ben. Ben is taller than Clara. Dan is shorter than Clara. Who is the second tallest? End with a line that starts with 'Answer:'.",
+      "grader": "final_answer",
+      "expected": "Ben",
+      "why": "The model has to combine three separate facts into one order before it can answer."
+    },
+    {
+      "id": "reasoning-002",
+      "input": "A notebook and a pen cost $2.50 together. The notebook costs $2.00 more than the pen. How much does the pen cost? End with a line that starts with 'Answer:'.",
+      "grader": "final_answer",
+      "expected": ["0.25", "25 cents"],
+      "why": "A changed version of the famous bat-and-ball puzzle. The quick answer ($0.50) is wrong, because the notebook would then cost only $1.50 more."
+    },
+    {
+      "id": "reasoning-003",
+      "input": "All roses in the garden are flowers. Some flowers in the garden fade quickly. Does it logically follow that some roses in the garden fade quickly? End with a line that starts with 'Answer:' followed by yes or no.",
+      "grader": "final_answer",
+      "expected": "no",
+      "why": "The conclusion sounds natural but doesn't follow: the flowers that fade might not be roses. Tests logic against intuition."
+    },
+    {
+      "id": "reasoning-004",
+      "input": "Today is Wednesday. What day of the week will it be in 100 days? End with a line that starts with 'Answer:'.",
+      "grader": "final_answer",
+      "expected": "Friday",
+      "why": "100 days is 14 full weeks plus 2 days. The model needs a division, a remainder and then counting forward."
+    },
+    {
+      "id": "reasoning-005",
+      "input": "4 machines take 4 minutes to make 4 toys. How many minutes do 50 machines take to make 50 toys? End with a line that starts with 'Answer:'.",
+      "grader": "final_answer",
+      "expected": ["4", "four"],
+      "why": "The pattern in the numbers suggests 50, but each machine makes one toy in 4 minutes, so the time stays the same."
+    },
+    {
+      "id": "reasoning-006",
+      "input": "Lily pads in a lake double in area every day. They cover the whole lake on day 30. On which day was a quarter of the lake covered? End with a line that starts with 'Answer:'.",
+      "grader": "final_answer",
+      "expected": "28",
+      "why": "The famous version asks about half the lake (day 29). Asking about a quarter checks that the model reasons backwards twice instead of remembering."
+    },
+    {
+      "id": "reasoning-007",
+      "input": "You are running a race and you overtake the person in second place. What place are you in now? End with a line that starts with 'Answer:'.",
+      "grader": "final_answer",
+      "expected": ["second", "2nd"],
+      "why": "The tempting answer is first. Checks that the model pictures the situation instead of reacting to the word 'overtake'."
+    },
+    {
+      "id": "reasoning-008",
+      "input": "Sara has 3 brothers. Each of her brothers has 2 sisters. How many sisters does Sara have? End with a line that starts with 'Answer:'.",
+      "grader": "final_answer",
+      "expected": ["1", "one"],
+      "why": "Sara is one of the 2 sisters. Models often multiply the numbers or answer 2, because they lose track of who is who."
+    },
+    {
+      "id": "reasoning-009",
+      "input": "Three boxes are labelled 'Apples', 'Oranges' and 'Mixed'. One holds only apples, one only oranges and one both, but every label is wrong. You take one fruit from the box labelled 'Mixed' and it is an apple. What does the box labelled 'Oranges' contain? End with a line that starts with 'Answer:' followed by one of: only apples, only oranges, both.",
+      "grader": "final_answer",
+      "expected": "both",
+      "why": "A chain of deductions: 'Mixed' holds only apples, so 'Oranges' can't hold apples or oranges alone. One slip breaks the chain."
+    }
+  ]
+}

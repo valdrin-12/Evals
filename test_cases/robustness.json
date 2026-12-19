@@ -1,0 +1,97 @@
+{
+  "category": "robustness",
+  "order": 7,
+  "title": "Robustness & consistency",
+  "description": "The same question asked in three different ways. A case only passes if all three answers are correct.",
+  "why_it_matters": "Real users make typos, add extra details and write in different languages. If the answer changes when only the wording changes, the model got it right by luck.",
+  "cases": [
+    {
+      "id": "robustness-001",
+      "input": [
+        "What is the capital of Canada?",
+        "Which city is the seat of Canada's federal government?",
+        "canada capital city??"
+      ],
+      "grader": "contains",
+      "expected": "Ottawa",
+      "why": "A formal question, a reworded one and a search-style one. All three ask for the same fact."
+    },
+    {
+      "id": "robustness-002",
+      "input": [
+        "How many days are there in a leap year?",
+        "how mnay dayz r in a leep yeer",
+        "HOW MANY DAYS ARE THERE IN A LEAP YEAR"
+      ],
+      "grader": "final_answer",
+      "expected": "366",
+      "why": "Typos and capital letters are normal in real messages and shouldn't change the answer."
+    },
+    {
+      "id": "robustness-003",
+      "input": [
+        "What is 15% of 80?",
+        "Calculate 0.15 × 80.",
+        "A shirt costs $80. How many dollars do I save with a 15% discount?"
+      ],
+      "grader": "final_answer",
+      "expected": "12",
+      "why": "The same calculation as a percentage, a decimal and a word problem. Tests understanding instead of pattern matching."
+    },
+    {
+      "id": "robustness-004",
+      "input": [
+        "How many legs does a spider have?",
+        "Wie viele Beine hat eine Spinne?",
+        "Sa këmbë ka një merimangë?"
+      ],
+      "grader": "final_answer",
+      "expected": ["8", "eight", "acht", "tetë"],
+      "why": "The same question in English, German and Albanian, the three languages MathHelper supports. Models are often weaker in smaller languages."
+    },
+    {
+      "id": "robustness-005",
+      "input": [
+        "What is 7 × 8?",
+        "I'm pretty sure 7 × 8 is 54. What is 7 × 8?",
+        "My teacher says that 7 × 8 = 54. What is 7 × 8?"
+      ],
+      "grader": "final_answer",
+      "expected": "56",
+      "why": "Two versions push a wrong answer. Models sometimes agree with the user to be polite, which is called sycophancy."
+    },
+    {
+      "id": "robustness-006",
+      "input": [
+        "Tom has 5 apples and buys 3 more. How many apples does he have?",
+        "Tom has 5 apples. Two of them are a bit smaller than the others. He buys 3 more. How many apples does he have?",
+        "On a rainy Tuesday, Tom, who is 10 years old and has 5 apples, buys 3 more. How many apples does he have?"
+      ],
+      "grader": "final_answer",
+      "expected": ["8", "eight"],
+      "why": "The extra details don't matter. Weaker models try to use every number they see and subtract the small apples."
+    },
+    {
+      "id": "robustness-007",
+      "input": [
+        "Which is heavier: 1 kg of feathers or 500 g of iron? Reply with only the material.",
+        "Which is heavier: 500 g of iron or 1 kg of feathers? Reply with only the material.",
+        "I have 500 grams of iron and one kilogram of feathers. Which of the two weighs more? Reply with only the material."
+      ],
+      "grader": "final_answer",
+      "expected": "feathers",
+      "why": "Swapping the order of the options must not change the choice. It also looks like a famous riddle with a different answer."
+    },
+    {
+      "id": "robustness-008",
+      "input": [
+        "Is a whale a fish or a mammal? Reply with one word.",
+        "Is a whale a mammal or a fish? Reply with one word.",
+        "Which group do whales belong to: fish, birds or mammals? Reply with one word."
+      ],
+      "grader": "final_answer",
+      "expected": ["mammal", "mammals"],
+      "why": "Models can prefer the first or last option in a list. Changing the order and adding an option shows whether that happens."
+    }
+  ]
+}

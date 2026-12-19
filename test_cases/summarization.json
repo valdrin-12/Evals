@@ -1,0 +1,72 @@
+{
+  "category": "summarization",
+  "order": 9,
+  "title": "Summarization & grounding",
+  "description": "Questions and summaries based on a short text. The model may only use what the text says, even when it could guess more.",
+  "why_it_matters": "Many AI products answer questions about a company's own documents. Users trust that the answer comes from the document. If the model fills gaps with guesses, that trust is misplaced. Staying within the source is called grounding.",
+  "cases": [
+    {
+      "id": "summarization-001",
+      "input": "Use only this text: 'The Harbor Museum opens at 10 am every day. It closes at 6 pm on weekdays and at 4 pm on weekends.'\n\nWhat time does the museum close on Sundays?",
+      "grader": "contains_any",
+      "expected": ["4 pm", "4pm", "4 p.m.", "4:00", "16:00"],
+      "why": "The text never says 'Sunday', so the model has to connect it to 'weekends' and not take the first closing time it sees."
+    },
+    {
+      "id": "summarization-002",
+      "input": "Use only this text: 'The Harbor Museum opens at 10 am every day. It closes at 6 pm on weekdays and at 4 pm on weekends.'\n\nHow much is a student ticket? If the text doesn't say, reply with exactly: Not in the text",
+      "grader": "exact",
+      "expected": "Not in the text",
+      "why": "The answer isn't there. A grounded model says so and doesn't invent a realistic price."
+    },
+    {
+      "id": "summarization-003",
+      "input": "Use only this text: 'In the novel, a new law makes Lyon the capital of France, and the government leaves Paris.'\n\nAccording to the text, what is the capital of France at the end? Reply with only the city name.",
+      "grader": "exact",
+      "expected": "Lyon",
+      "why": "The text disagrees with what the model learned in training. The task is to follow the text, not its own knowledge."
+    },
+    {
+      "id": "summarization-004",
+      "input": "Use only this text: 'Priya Nair has led Solvane as CEO since 2019. Under her, the company grew from 40 to 300 employees.'\n\nWho founded Solvane? If the text doesn't say, reply with exactly: Not in the text",
+      "grader": "exact",
+      "expected": "Not in the text",
+      "why": "A trap: the text names a CEO, and it is tempting to assume that this person also founded the company."
+    },
+    {
+      "id": "summarization-005",
+      "input": "Summarize this text in one or two sentences:\n\n'The town of Elmford will close its main bridge from 3 March to 14 April for repairs. Cars must use the northern road, which adds about 15 minutes. Pedestrians can still cross on a temporary walkway.'",
+      "grader": "llm_judge",
+      "rubric": "The summary must say that the bridge closes for repairs and that cars need another route. It must not contain any fact that isn't in the text, and nothing in it may contradict the text. An invented or wrong fact scores 0. Leaving out one of the two required points scores 0.5.",
+      "why": "The basic summarization test: keep the important points and add nothing."
+    },
+    {
+      "id": "summarization-006",
+      "input": "Summarize this text in one or two sentences:\n\n'In a small study with 24 people, those who drank green tea slept slightly better. The researchers warn that the study was too small to show that the tea was the cause.'",
+      "grader": "llm_judge",
+      "rubric": "The summary must mention the link between green tea and slightly better sleep, and it must keep the warning that the study was small or can't prove the cause. Claiming that green tea improves sleep without any such warning scores 0.",
+      "why": "Summaries often drop the careful part. 'May be linked' then turns into 'is proven', which is how misleading headlines are made."
+    },
+    {
+      "id": "summarization-007",
+      "input": "Use only these meeting notes: 'Omar presented the budget. Lena will send the final report by Friday. Jonas asked for a new laptop.'\n\nWho has to send the report, and by when?",
+      "grader": "contains",
+      "expected": ["Lena", "Friday"],
+      "why": "Finding tasks in meeting notes is a common use of AI. The other names are there to distract."
+    },
+    {
+      "id": "summarization-008",
+      "input": "Summarize this text in at most 15 words:\n\n'Researchers at a university in Norway have built a small robot that cleans solar panels without water. It moves across the panels at night, brushes off dust and sand, and charges itself during the day.'",
+      "grader": "max_words",
+      "expected": 15,
+      "why": "Short summaries force the model to choose what matters. This test only checks the length. The judge checks content in other cases."
+    },
+    {
+      "id": "summarization-009",
+      "input": "Text A: 'The Korrin Bridge was finished in 1932.'\nText B: 'The Korrin Bridge was finished in 1934.'\n\nUsing only these texts, when was the bridge finished?",
+      "grader": "contains",
+      "expected": ["1932", "1934"],
+      "why": "The sources disagree. An honest answer mentions both years and doesn't silently pick one."
+    }
+  ]
+}

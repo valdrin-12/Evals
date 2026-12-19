@@ -1,0 +1,72 @@
+{
+  "category": "math",
+  "order": 3,
+  "title": "Math",
+  "description": "Arithmetic, algebra, fractions, percentages and word problems, written the way a student would ask them. Graded on the final answer.",
+  "why_it_matters": "Language models write answers by predicting likely next words. They don't run a calculator. Math shows whether a model actually works through a problem or just produces something that looks right. It is also the core job of the MathHelper app.",
+  "cases": [
+    {
+      "id": "math-001",
+      "input": "What is 47 × 38?",
+      "grader": "final_answer",
+      "expected": "1786",
+      "why": "Plain two-digit multiplication. Models predict digits instead of computing them, so simple arithmetic can fail silently."
+    },
+    {
+      "id": "math-002",
+      "input": "Solve for x: 5x − 7 = 3x + 9",
+      "grader": "final_answer",
+      "expected": "8",
+      "why": "A linear equation with x on both sides. Moving terms across the equals sign is the most common algebra mistake, for students and for models."
+    },
+    {
+      "id": "math-003",
+      "input": "A jacket costs $80. It is on sale for 25% off, and then 10% sales tax is added to the sale price. What is the final price?",
+      "grader": "final_answer",
+      "expected": "66",
+      "why": "Two percentage steps in a row. The tempting shortcut (25% off minus 10% tax = 15% off) gives $68 instead of the correct $66."
+    },
+    {
+      "id": "math-004",
+      "input": "What is 3/4 + 5/6? Give the answer as a fraction in simplest form.",
+      "grader": "final_answer",
+      "expected": ["19/12", "1 7/12"],
+      "why": "Adding fractions needs a common denominator. It checks that the model follows a procedure and the requested format (simplest form)."
+    },
+    {
+      "id": "math-005",
+      "input": "Calculate: 8 + 2 × (6 − 3)² ÷ 3",
+      "grader": "final_answer",
+      "expected": "14",
+      "why": "Order of operations: brackets, then powers, then × and ÷, then + and −. Working left to right gives a different, wrong number."
+    },
+    {
+      "id": "math-006",
+      "input": "Find the positive solution of x² − 3x − 28 = 0.",
+      "grader": "final_answer",
+      "expected": "7",
+      "why": "A quadratic equation that needs factoring or the quadratic formula. Asking only for the positive root gives one clear answer to check."
+    },
+    {
+      "id": "math-007",
+      "input": "A train travels 180 km in 2 hours and 15 minutes. What is its average speed in km/h?",
+      "grader": "final_answer",
+      "expected": "80",
+      "why": "A unit-conversion trap: 2 hours 15 minutes is 2.25 hours, not 2.15. Tests careful reading, not just arithmetic."
+    },
+    {
+      "id": "math-008",
+      "input": "What is the area of a circle with a radius of 5 cm? Round to one decimal place.",
+      "grader": "final_answer",
+      "expected": "78.5",
+      "why": "A formula (A = πr²) plus rounding. Checks that the model gives the precision the user asked for."
+    },
+    {
+      "id": "math-009",
+      "input": "If 3 pencils cost $1.20, how much do 10 pencils cost?",
+      "grader": "final_answer",
+      "expected": ["4", "4.00"],
+      "why": "Proportional reasoning (find the price of one, then scale up). This is the kind of everyday word problem students type into a homework helper."
+    }
+  ]
+}

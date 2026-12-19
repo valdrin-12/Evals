@@ -1,0 +1,15 @@
+# Secrets: NEVER commit your real API key.
+.env
+
+# Python virtual environment (each person creates their own).
+.venv/
+
+# Saved model responses. Local only, so re-runs are free on your machine.
+cache/
+
+# Python's compiled files (created automatically, not useful in git).
+__pycache__/
+*.pyc
+
+# macOS folder metadata.
+.DS_Store

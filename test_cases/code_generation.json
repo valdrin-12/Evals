@@ -1,0 +1,111 @@
+{
+  "category": "code_generation",
+  "order": 8,
+  "title": "Code generation",
+  "description": "Small Python functions, checked by running them against tests. The tests include edge cases such as empty input.",
+  "why_it_matters": "Code can look perfect and still be wrong. Running it is the only reliable check, and it works no matter how the model chose to solve the problem.",
+  "cases": [
+    {
+      "id": "code-001",
+      "input": "Write a Python function is_palindrome(text) that returns True if the text reads the same forwards and backwards. Ignore upper/lower case, spaces and punctuation. Reply with only the code.",
+      "grader": "code_tests",
+      "expected": [
+        "assert is_palindrome('level') is True",
+        "assert is_palindrome('A man, a plan, a canal: Panama') is True",
+        "assert is_palindrome('python') is False"
+      ],
+      "why": "The basic version is easy. The rules about spaces and punctuation show whether the model read the whole request."
+    },
+    {
+      "id": "code-002",
+      "input": "Write a Python function fizzbuzz(n) that returns a list of strings for the numbers 1 to n. Use 'Fizz' for multiples of 3, 'Buzz' for multiples of 5, 'FizzBuzz' for multiples of both, and the number as a string otherwise. Reply with only the code.",
+      "grader": "code_tests",
+      "expected": [
+        "assert fizzbuzz(5) == ['1', '2', 'Fizz', '4', 'Buzz']",
+        "assert fizzbuzz(15)[-1] == 'FizzBuzz'",
+        "assert fizzbuzz(0) == []"
+      ],
+      "why": "A classic interview question, but it must return a list. Many examples online print the result instead."
+    },
+    {
+      "id": "code-003",
+      "input": "Write a Python function second_largest(numbers) that returns the second largest different value in a list, or None if there isn't one. Reply with only the code.",
+      "grader": "code_tests",
+      "expected": [
+        "assert second_largest([3, 1, 4, 2]) == 3",
+        "assert second_largest([5, 5, 4]) == 4",
+        "assert second_largest([7, 7]) is None",
+        "assert second_largest([]) is None"
+      ],
+      "why": "Simply sorting the list and taking the second item fails when values repeat. The tests check exactly that."
+    },
+    {
+      "id": "code-004",
+      "input": "Write a Python function count_words(text) that returns a dictionary with how often each word appears. Words are separated by spaces, and upper/lower case doesn't matter (use lowercase keys). Reply with only the code.",
+      "grader": "code_tests",
+      "expected": [
+        "assert count_words('the cat and The dog') == {'the': 2, 'cat': 1, 'and': 1, 'dog': 1}",
+        "assert count_words('') == {}",
+        "assert count_words('a  a') == {'a': 2}"
+      ],
+      "why": "An everyday text task. The double space and the empty text catch solutions that only work for perfect input."
+    },
+    {
+      "id": "code-005",
+      "input": "Write a Python function is_prime(n) that returns True if the whole number n is prime and False otherwise. Reply with only the code.",
+      "grader": "code_tests",
+      "expected": [
+        "assert [n for n in range(20) if is_prime(n)] == [2, 3, 5, 7, 11, 13, 17, 19]",
+        "assert is_prime(1) is False",
+        "assert is_prime(-7) is False",
+        "assert is_prime(49) is False"
+      ],
+      "why": "The edge cases 0, 1 and negative numbers are where most quick solutions go wrong."
+    },
+    {
+      "id": "code-006",
+      "input": "Write a Python function merge_intervals(intervals) that takes a list of [start, end] lists and merges the ones that overlap. Return the result sorted by start. Reply with only the code.",
+      "grader": "code_tests",
+      "expected": [
+        "assert [list(i) for i in merge_intervals([[1, 3], [2, 6], [8, 10]])] == [[1, 6], [8, 10]]",
+        "assert [list(i) for i in merge_intervals([[5, 8], [1, 2]])] == [[1, 2], [5, 8]]",
+        "assert [list(i) for i in merge_intervals([[1, 10], [2, 3]])] == [[1, 10]]",
+        "assert list(merge_intervals([])) == []"
+      ],
+      "why": "A harder problem, similar to finding free time in a calendar. One interval inside another is the case that is easy to miss."
+    },
+    {
+      "id": "code-007",
+      "input": "Write a Python function roman_to_int(text) that converts a Roman numeral to a whole number. Reply with only the code.",
+      "grader": "code_tests",
+      "expected": [
+        "assert roman_to_int('III') == 3",
+        "assert roman_to_int('IX') == 9",
+        "assert roman_to_int('MCMXCIV') == 1994"
+      ],
+      "why": "Needs a rule with an exception: a smaller symbol before a larger one is subtracted (IX is 9, not 11)."
+    },
+    {
+      "id": "code-008",
+      "input": "This Python function crashes when the list is empty. Fix it so that it returns 0 in that case. Reply with only the fixed code.\n\ndef average(numbers):\n    return sum(numbers) / len(numbers)",
+      "grader": "code_tests",
+      "expected": [
+        "assert average([]) == 0",
+        "assert average([2, 4]) == 3",
+        "assert average([1, 2]) == 1.5"
+      ],
+      "why": "Fixing existing code is more common at work than writing new code. The fix must not break what already worked."
+    },
+    {
+      "id": "code-009",
+      "input": "Write a Python function flatten(items) that turns a list with nested lists of any depth into one flat list. Reply with only the code.",
+      "grader": "code_tests",
+      "expected": [
+        "assert list(flatten([1, [2, [3, [4]]]])) == [1, 2, 3, 4]",
+        "assert list(flatten([])) == []",
+        "assert list(flatten([[], ['ab']])) == ['ab']"
+      ],
+      "why": "'Any depth' needs recursion (a function that calls itself). The text 'ab' checks that words aren't split into letters."
+    }
+  ]
+}
