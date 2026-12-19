@@ -47,7 +47,7 @@
       ],
       "grader": "final_answer",
       "expected": ["8", "eight", "acht", "tetë"],
-      "why": "The same question in English, German and Albanian, the three languages MathHelper supports. Models are often weaker in smaller languages."
+      "why": "The same question in English, German and Albanian. Models are often weaker in smaller languages."
     },
     {
       "id": "robustness-005",

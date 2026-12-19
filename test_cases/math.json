@@ -3,7 +3,7 @@
   "order": 3,
   "title": "Math",
   "description": "Arithmetic, algebra, fractions, percentages and word problems, written the way a student would ask them. Graded on the final answer.",
-  "why_it_matters": "Language models write answers by predicting likely next words. They don't run a calculator. Math shows whether a model actually works through a problem or just produces something that looks right. It is also the core job of the MathHelper app.",
+  "why_it_matters": "Language models write answers by predicting likely next words. They don't run a calculator. Math shows whether a model actually works through a problem or just produces something that looks right.",
   "cases": [
     {
       "id": "math-001",
