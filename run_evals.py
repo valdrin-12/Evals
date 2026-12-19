@@ -37,6 +37,7 @@ def main():
 
     print(f"Evaluating '{args.target}' (model: {target.MODEL})")
     results_data = results.load()
+    results.add_test_cases(results_data)
 
     for name in category_names:
         category = loader.load_category(name)

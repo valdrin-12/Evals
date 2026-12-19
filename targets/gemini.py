@@ -11,6 +11,7 @@ from google import genai
 
 import config
 
+NAME = "Gemini"
 DESCRIPTION = "Google's Gemini model, called directly with no extra instructions or app around it."
 MODEL = config.GEMINI_MODEL
 

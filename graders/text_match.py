@@ -131,11 +131,13 @@ def final_answer(output, case):
     labelled_answers = re.findall(r"answer\s*:\s*(.+)", text)
     if labelled_answers:
         answer_text = labelled_answers[-1]
+        place = f"the final answer: {answer_text[:100]}"
     else:
         answer_text = text
+        place = "the answer (no final answer was labelled, so all of it was checked)."
 
     for accepted in as_list(case["expected"]):
         if appears_in(normalize_math(clean(accepted)), answer_text):
-            return make_result(True, f'Found "{accepted}" in the final answer: {answer_text[:100]}')
+            return make_result(True, f'Found "{accepted}" in {place}')
 
-    return make_result(False, f"Expected {as_list(case['expected'])} in the final answer: {answer_text[:100]}")
+    return make_result(False, f"Did not find {' or '.join(as_list(case['expected']))} in {place}")

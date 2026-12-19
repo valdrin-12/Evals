@@ -3,10 +3,10 @@
 Shape of the file:
 {
   "updated_at": "...",
-  "categories": { "math": {title, description, why_it_matters, order} },
+  "categories": { "math": { everything from test_cases/math.json } },
   "targets": {
     "gemini": {
-      "description": "...", "model": "...", "summary": {...},
+      "name": "...", "description": "...", "model": "...", "summary": {...},
       "categories": { "math": { "run_at": "...", "judge": "...", "summary": {...}, "cases": [...] } }
     }
   }
@@ -18,6 +18,7 @@ import os
 from datetime import datetime, timezone
 
 import config
+from evals import loader
 from evals.ask import load_target
 
 
@@ -29,6 +30,15 @@ def load():
         return json.load(file)
 
 
+def add_test_cases(results):
+    """Copy every category with all its test cases into the results.
+
+    This lets the website show tests that haven't been run yet, and it
+    only has to load this one file.
+    """
+    results["categories"] = {name: loader.load_category(name) for name in loader.list_categories()}
+
+
 def update(results, target_name, target, category, case_results):
     """Store one category's results for one target.
 
@@ -36,19 +46,11 @@ def update(results, target_name, target, category, case_results):
     doesn't erase Gemini's results, and running one category doesn't
     erase the others.
     """
-    # Copy the category info from the test case file, so the website
-    # only has to load this one file.
-    results["categories"][category["category"]] = {
-        "title": category["title"],
-        "order": category["order"],
-        "description": category["description"],
-        "why_it_matters": category["why_it_matters"],
-    }
-
     if target_name not in results["targets"]:
         results["targets"][target_name] = {"categories": {}}
     target_results = results["targets"][target_name]
 
+    target_results["name"] = target.NAME
     target_results["description"] = target.DESCRIPTION
     target_results["model"] = target.MODEL
     target_results["categories"][category["category"]] = {

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evals: testing what AI systems get right and wrong</title>
+  <meta name="description" content="A small evaluation framework that tests AI systems in 9 categories and shows every question, answer and verdict.">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-name" href="index.html">Evals</a>
+    <nav>
+      <a href="#tests">Tests</a>
+      <a href="#method">How it works</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="intro-text">
+        <h1>Testing what AI systems get right and wrong</h1>
+        <p class="lead">
+          AI models sound confident even when they are wrong. This project asks them
+          questions with known good answers and checks every reply.
+        </p>
+        <p>
+          You can read each question, the AI's exact answer and the reason it passed
+          or failed. Any AI app can be tested by adding one small Python file.
+        </p>
+      </div>
+      <!-- js/home.js adds one answer sheet per tested AI here. -->
+      <div id="sheets" class="sheets"></div>
+    </section>
+
+    <!-- Only shown when at least two AIs have results. -->
+    <section id="comparison" hidden>
+      <h2>Comparison</h2>
+      <p>Only categories that every AI has been tested on.</p>
+      <div class="table-scroll"><table id="comparison-table"></table></div>
+    </section>
+
+    <section id="tests">
+      <h2>What gets tested</h2>
+      <ul id="categories" class="category-list"></ul>
+    </section>
+
+    <section id="method">
+      <h2>How it works</h2>
+      <div class="columns">
+        <div>
+          <h3>Three ways to check an answer</h3>
+          <dl>
+            <dt>Fixed rules</dt>
+            <dd>Simple code checks the text, such as the final number, a word limit or valid JSON. It is free and always gives the same verdict.</dd>
+            <dt>Running the code</dt>
+            <dd>When the AI writes a function, the function is run and tested like any other code.</dd>
+            <dt>An AI judge</dt>
+            <dd>When a good answer can be worded in many ways, a second AI call grades it using written rules. You can read the rules under each test.</dd>
+          </dl>
+        </div>
+        <div>
+          <h3>What the scores can't tell you</h3>
+          <ul>
+            <li>Each category has about 9 tests, so one answer moves its score by about 11 points. Treat small differences as noise.</li>
+            <li>The judge is a Gemini model that also grades Gemini's own answers. Models tend to be kinder to their own writing.</li>
+            <li>Every question is asked once. The same AI can answer differently the next time.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="updated" class="site-footer"></footer>
+
+  <!-- "defer" runs the scripts after the page is loaded, in this order. -->
+  <script src="js/common.js" defer></script>
+  <script src="js/home.js" defer></script>
+</body>
+</html>
