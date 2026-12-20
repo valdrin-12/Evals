@@ -153,7 +153,7 @@ function createAnswer(target, testCase, result) {
 
   const details = createElement("details");
   details.append(createElement("summary", "", Array.isArray(result.output) ? "Answers" : "Answer"));
-  details.append(createTexts(result.output, "output"));
+  details.append(...createAnswerTexts(testCase, result.output));
   // Short answers are shown right away. Long ones need a click, to keep the page easy to scan.
   details.open = JSON.stringify(result.output).length < 300;
   answer.append(details);
@@ -163,6 +163,21 @@ function createAnswer(target, testCase, result) {
   }
   answer.append(createElement("p", "small-text", "Verdict: " + result.reasoning));
   return answer;
+}
+
+// Maths and logic answers are shown in a readable form, with the original text one
+// click below. Other answers are always shown as they came, because there the exact
+// characters matter: ** means "to the power of" in Python, for example.
+function createAnswerTexts(testCase, output) {
+  const original = createTexts(output, "output");
+  if (testCase.grader !== "final_answer") return [original];
+
+  const readable = createTexts(Array.isArray(output) ? output.map(makeReadable) : makeReadable(output), "output");
+  if (readable.textContent === original.textContent) return [original];
+
+  const details = createElement("details");
+  details.append(createElement("summary", "", "Original text from the AI"), original);
+  return [readable, details];
 }
 
 // True if the question or the grading changed after this result was saved.
