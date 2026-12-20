@@ -44,6 +44,20 @@
 
     <section id="tests">
       <h2>What gets tested</h2>
+      <!-- js/search.js filters the tests while you type. -->
+      <div class="search" role="search">
+        <input id="search-text" type="search" placeholder="Search all questions" aria-label="Search all questions">
+        <select id="search-status" aria-label="Result">
+          <option value="all">Any result</option>
+          <option value="pass">Passed</option>
+          <option value="fail">Failed</option>
+          <option value="error">Error</option>
+          <option value="not-run">Not run yet</option>
+        </select>
+      </div>
+      <!-- aria-live makes screen readers say the number when it changes. -->
+      <p id="search-count" aria-live="polite" hidden></p>
+      <ul id="search-results" class="match-list" hidden></ul>
       <ul id="categories" class="category-list"></ul>
     </section>
 
@@ -80,6 +94,7 @@
 
   <!-- "defer" runs the scripts after the page is loaded, in this order. -->
   <script src="js/common.js" defer></script>
+  <script src="js/search.js" defer></script>
   <script src="js/home.js" defer></script>
 </body>
 </html>

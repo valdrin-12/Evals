@@ -10,6 +10,7 @@ async function showHomePage() {
     sheets.replaceChildren(...targets.map((target) => createSheet(target, categories)));
     showComparison(targets, categories);
     document.getElementById("categories").replaceChildren(...categories.map(createCategoryItem));
+    setUpSearch(categories, targets);
     showUpdated(data);
   } catch (error) {
     showLoadError(sheets, error);
@@ -32,6 +33,8 @@ function createSheet(target, categories) {
 
   const rows = createElement("ul", "sheet-rows");
   rows.append(...categories.map((category) => createSheetRow(target, category)));
+  // Number the boxes, so that the CSS can make them appear one after another.
+  rows.querySelectorAll(".box").forEach((box, index) => box.style.setProperty("--order", index));
   sheet.append(rows, createLegend());
   return sheet;
 }

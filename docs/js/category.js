@@ -35,6 +35,7 @@ async function showCategoryPage() {
 
     page.replaceChildren(createCategoryHeader(category, targets));
     if (targets.length > 1) page.append(createTargetFilter(targets, showCases));
+    if (cases.querySelector("details")) page.append(createOpenAllButton(cases));
     page.append(cases, createPageLinks(category, categories));
     showUpdated(data);
     scrollToCase();
@@ -85,6 +86,17 @@ function createTargetFilter(targets, showCases) {
   });
   label.append(select);
   return label;
+}
+
+// Opens all answers. If they are all open already, it closes them.
+function createOpenAllButton(cases) {
+  const button = createElement("button", "open-all", "Open or close all answers");
+  button.addEventListener("click", () => {
+    const answers = [...cases.querySelectorAll(".answer > details")];
+    const someAreClosed = answers.some((answer) => !answer.open);
+    answers.forEach((answer) => (answer.open = someAreClosed));
+  });
+  return button;
 }
 
 function createCase(category, testCase, targets) {
